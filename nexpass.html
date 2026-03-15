@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NexPass</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,sans-serif' font-weight='900' font-size='28' fill='white'>N</text><circle cx='46' cy='44' r='10' fill='%2300a6ff'/><text x='46' y='48' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI,sans-serif' font-weight='900' font-size='12' fill='white'>P</text></svg>">
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url('backjung.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.4s, color 0.4s;
+}
+
+body.light {
+  background-image: url('backclear.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #000;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.form_area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  padding: 40px 30px;
+  border: 2px solid #000;
+  border-radius: 20px;
+  box-shadow: 5px 5px 0px 1px #000;
+  width: 400px;
+  max-width: 90%;
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+body.dark .form_area {
+  background-color: #111;
+  border-color: #fff;
+  box-shadow: 5px 5px 0px 1px #fff;
+}
+
+.title {
+  font-weight: 900;
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: #000;
+  transition: color 0.4s;
+}
+
+body.dark .title { color: #fff; }
+
+.sub_title {
+  font-weight: 600;
+  margin: 10px 0 5px 0;
+  align-self: flex-start;
+  color: #000;
+  transition: color 0.4s;
+}
+
+body.dark .sub_title { color: #fff; }
+
+.form_group {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  width: 100%;
+}
+
+.form_style {
+  outline: none;
+  border: 2px solid #000;
+  width: 100%;
+  padding: 12px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+  background-color: #fff;
+  color: #000;
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+body.dark .form_style {
+  background-color: #111;
+  color: #fff;
+  border-color: #fff;
+}
+
+.form_style:focus {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0px 0px currentColor;
+}
+
+.btn {
+  padding: 15px;
+  margin: 25px 0px;
+  width: 100%;
+  font-size: 16px;
+  background: #000;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px 0px #000;
+  transition: background-color 0.4s, color 0.4s, box-shadow 0.4s;
+}
+
+body.dark .btn {
+  background: #fff;
+  color: #000;
+  box-shadow: 3px 3px 0px 0px #fff;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.link {
+  font-weight: 800;
+  text-decoration: none;
+  padding: 5px;
+  color: #000;
+  transition: color 0.4s;
+}
+
+body.dark .link { color: #fff; }
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 2px solid #000;
+  font-size: 15px;
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+body.dark select {
+  background-color: #111;
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Theme Switch */
+.switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 4em;
+  height: 2.2em;
+  border-radius: 30px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #2a2a2a;
+  transition: 0.4s;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.2em;
+  width: 1.2em;
+  border-radius: 20px;
+  left: 0.5em;
+  bottom: 0.5em;
+  transition: 0.4s;
+  transition-timing-function: cubic-bezier(0.81, -0.04, 0.38, 1.5);
+  box-shadow: inset 8px -4px 0px 0px #fff;
+}
+
+.switch input:checked + .slider {
+  background-color: #00a6ff;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(1.8em);
+  box-shadow: inset 15px -4px 0px 15px #ffcf48;
+}
+
+.star { background-color: #fff; border-radius: 50%; position: absolute; width: 5px; height: 5px; transition: all 0.4s; }
+.star_1 { left: 2.5em; top: 0.5em; }
+.star_2 { left: 2.2em; top: 1.2em; }
+.star_3 { left: 3em; top: 0.9em; }
+
+.switch input:checked ~ .slider .star { opacity: 0; }
+
+.cloud { width: 3.5em; position: absolute; bottom: -1.4em; left: -1.1em; opacity: 0; transition: all 0.4s; }
+.switch input:checked ~ .slider .cloud { opacity: 1; }
+</style>
+</head>
+<body class="dark">
+
+<!-- NexPass Logo top left -->
+<div style="position: fixed; top: 18px; left: 24px; z-index: 100;">
+  <img src="NexPass Logo.webp" alt="NexPass" id="nexpass-logo" style="height: 40px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+</div>
+
+<div class="container">
+  <!-- Theme Switch -->
+  <label class="switch">
+    <input type="checkbox" id="themeSwitch" checked />
+    <span class="slider">
+      <div class="star star_1"></div>
+      <div class="star star_2"></div>
+      <div class="star star_3"></div>
+      <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+        <path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff"
+        d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path>
+      </svg>
+    </span>
+  </label>
+
+  <div class="form_area">
+    <p class="title" id="title">Password Generator</p>
+
+    <input type="text" id="password" class="form_style" readonly>
+
+    <div class="form_group">
+      <label class="sub_title">Security Level</label>
+      <select id="security">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="strong">Strong</option>
+      </select>
+    </div>
+
+    <div class="form_group">
+      <label class="sub_title">Language</label>
+      <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="mix">Mix Languages</option>
+      </select>
+    </div>
+
+    <div class="form_group" id="mixContainer" style="display:none;">
+      <label class="sub_title">Select Languages for Mix</label>
+      <select id="mixLangs" multiple class="form_style" style="height:100px;">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="generatePassword()" id="generateBtn">Generate</button>
+  </div>
+</div>
+
+<script>
+const charSets = {
+  "en":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*",
+  "fr":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzàâäéèêëïîôöùûüÿç0123456789!@#$%^&*",
+  "ar":"ابتثجحخدذرزسشصضطظعغفقكلمنهوي0123456789!@#$%^&*",
+  "ru":"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789!@#$%^&*",
+  "zh":"的一是不了人我在有他这为之大来以个中上们0123456789!@#$%^&*",
+  "de":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜß0123456789!@#$%^&*",
+  "es":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzñáéíóúü0123456789!@#$%^&*"
+};
+
+function generatePassword(){
+  let security = document.getElementById("security").value;
+  let lang = document.getElementById("language").value;
+  let length = security==="easy"?6:security==="medium"?10:16;
+  let chars = "";
+
+  if(lang==="mix"){
+    let selected = Array.from(document.getElementById("mixLangs").selectedOptions).map(opt=>opt.value);
+    if(selected.length===0) selected=["en"];
+    selected.forEach(l => chars+=charSets[l]);
+  } else {
+    chars = charSets[lang];
+  }
+
+  let password="";
+  for(let i=0;i<length;i++){
+    password += chars.charAt(Math.floor(Math.random()*chars.length));
+  }
+  document.getElementById("password").value = password;
+}
+
+function changeLanguage(){
+  let lang = document.getElementById("language").value;
+  let mixContainer = document.getElementById("mixContainer");
+  if(lang==="mix"){
+    mixContainer.style.display = "block";
+    document.getElementById("title").innerText="Mix Language Password Generator";
+    document.getElementById("generateBtn").innerText="Generate";
+    document.body.dir="ltr";
+    return;
+  } else {
+    mixContainer.style.display = "none";
+  }
+
+  switch(lang){
+    case "fr":
+      document.getElementById("title").innerText="Générateur de mot de passe";
+      document.getElementById("generateBtn").innerText="Générer";
+      document.body.dir="ltr";
+      break;
+    case "en":
+      document.getElementById("title").innerText="Password Generator";
+      document.getElementById("generateBtn").innerText="Generate";
+      document.body.dir="ltr";
+      break;
+    case "ar":
+      document.getElementById("title").innerText="مولد كلمات المرور";
+      document.getElementById("generateBtn").innerText="إنشاء كلمة مرور";
+      document.body.dir="rtl";
+      break;
+    case "ru":
+      document.getElementById("title").innerText="Генератор паролей";
+      document.getElementById("generateBtn").innerText="Создать";
+      document.body.dir="ltr";
+      break;
+    case "zh":
+      document.getElementById("title").innerText="密码生成器";
+      document.getElementById("generateBtn").innerText="生成";
+      document.body.dir="ltr";
+      break;
+    case "de":
+      document.getElementById("title").innerText="Passwort Generator";
+      document.getElementById("generateBtn").innerText="Generieren";
+      document.body.dir="ltr";
+      break;
+    case "es":
+      document.getElementById("title").innerText="Generador de Contraseñas";
+      document.getElementById("generateBtn").innerText="Generar";
+      document.body.dir="ltr";
+      break;
+  }
+}
+
+// Theme switch
+document.getElementById("themeSwitch").addEventListener("change", function(){
+  if(this.checked){
+    document.body.classList.add("dark");
+    document.body.classList.remove("light");
+  } else {
+    document.body.classList.add("light");
+    document.body.classList.remove("dark");
+  }
+});
+</script>
+
+</body>
+</html>
